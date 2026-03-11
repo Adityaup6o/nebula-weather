@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A modern, responsive weather application for real-time forecasts, hourly updates, and 7-day reports. Built with Open-Meteo API.">
+    <title>Nebula Weather | Real-Time Forecasts</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-clear">
+    <div id="dynamic-bg"></div>
+    <div class="stars-container"></div>
+    <div class="rain-container"></div>
+
+    <div class="app-container">
+        <!-- Header / Search -->
+        <header class="header">
+            <div class="logo">
+                <i data-lucide="cloud-moon" class="logo-icon"></i>
+                <span class="logo-text">Nebula Weather</span>
+            </div>
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                    <button id="search-btn" class="icon-btn" title="Search"><i data-lucide="arrow-right"></i></button>
+                    <button id="location-btn" class="icon-btn" title="Get Current Location"><i
+                            data-lucide="map-pin"></i></button>
+                </div>
+                <!-- Search Suggestions -->
+                <div id="suggestions" class="suggestions-list hidden"></div>
+            </div>
+        </header>
+
+        <!-- Main Weather Dashboard -->
+        <main id="weather-dashboard" class="hidden">
+            <!-- Hero Content -->
+            <section class="hero-section glass">
+                <div class="current-weather">
+                    <div class="weather-brief">
+                        <h1 id="city-name" class="city-name">Loading...</h1>
+                        <p id="current-date" class="current-date">-- -- ----</p>
+                        <div class="temperature-main">
+                            <span id="main-temp" class="main-temp">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="condition-wrapper">
+                            <i id="main-weather-icon" data-lucide="cloud-sun" class="weather-icon-large"></i>
+                            <span id="weather-desc" class="condition-text">Cloudy</span>
+                        </div>
+                    </div>
+
+                    <div class="weather-stats">
+                        <div class="stat-card">
+                            <i data-lucide="thermometer" class="stat-icon"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Feels Like</span>
+                                <span id="feels-like" class="stat-value">--°C</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i data-lucide="wind" class="stat-icon"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Wind Speed</span>
+                                <span id="wind-speed" class="stat-value">-- km/h</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i data-lucide="droplets" class="stat-icon"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Humidity</span>
+                                <span id="humidity" class="stat-value">--%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i data-lucide="sun" class="stat-icon"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">UV Index</span>
+                                <span id="uv-index" class="stat-value">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hourly Forecast -->
+            <section class="hourly-forecast glass">
+                <h2 class="section-title">24-Hour Forecast</h2>
+                <div id="hourly-list" class="scrollable-list">
+                    <!-- Hourly items will be injected here -->
+                </div>
+            </section>
+
+            <!-- 7-Day Forecast & Extra Details -->
+            <div class="forecast-grid">
+                <section class="daily-forecast glass">
+                    <h2 class="section-title">7-Day Forecast</h2>
+                    <div id="daily-list" class="daily-list">
+                        <!-- Daily items will be injected here -->
+                    </div>
+                </section>
+
+                <section class="extra-details glass">
+                    <h2 class="section-title">Details</h2>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Sunrise</span>
+                            <span id="sunrise" class="detail-value">--:--</span>
+                            <i data-lucide="sunrise" class="detail-icon"></i>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Sunset</span>
+                            <span id="sunset" class="detail-value">--:--</span>
+                            <i data-lucide="sunset" class="detail-icon"></i>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Pressure</span>
+                            <span id="pressure" class="detail-value">-- hPa</span>
+                            <i data-lucide="gauge" class="detail-icon"></i>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cloudiness</span>
+                            <span id="cloudiness" class="detail-value">--%</span>
+                            <i data-lucide="cloud" class="detail-icon"></i>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Initial Landing / Empty State -->
+        <div id="empty-state" class="empty-state">
+            <i data-lucide="cloud-lightning" class="welcome-icon"></i>
+            <h2>Explore the Sky with Nebula Weather</h2>
+            <p>Search for a city above to see current weather, forecasts, and more.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Nebula Weather | Data by <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
